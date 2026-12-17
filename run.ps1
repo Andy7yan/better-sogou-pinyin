@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    Menu for sogou-ime-detox. Start it by double-clicking Start-Here.cmd.
+    Menu for better-sogou-pinyin. Start it by double-clicking Start-Here.cmd.
     Admin steps open their own elevated window; English learning and phrase sync run as you.
 #>
 $ErrorActionPreference = 'Stop'
@@ -177,7 +177,7 @@ while ($true) {
     Clear-Host
     Write-Host @"
 ==============================================================
-  sogou-ime-detox  -  搜狗输入法：断网、去广告、英文与错拼增强
+  better-sogou-pinyin  -  搜狗输入法：断网、去广告、英文与错拼增强
 ==============================================================
   1  预览：只看会改什么，不做任何修改 / Preview (dry run, changes nothing)
   2  执行断网与去广告 / Apply network isolation and debloat      [admin]
