@@ -23,7 +23,7 @@ scripts.
      cloud input, auto-update and brand dictionaries.
    - Remove ad cell dictionaries and promotion components (`shell_ext`, `isgpet`, `systembeautify`, `PicFace` ...),
      rename telemetry DLLs to `.dll.disabled`, and deny execution of background helpers.
-   - **Whitelist what the settings window needs** (see `prompts/01-audit.md`), or the modern settings window
+   - **Whitelist what the settings window needs** (see `prompts/clean-up.md`), or the modern settings window
      stops opening.
 2. **Teach English through Sogou's own learning**: type each word with Win32 `SendInput` (hardware scan codes)
    in Chinese mode and commit it with Enter; Sogou stores it in `sgim_eng_usr.bin`. A foreground-window guard
@@ -89,6 +89,6 @@ scripts.
 - An input method runs inside every application's process. The firewall contains Sogou's own processes; the
   in-app part is covered by the hosts sinkhole and proxy rules.
 - With a local proxy (Clash, v2rayN ...), the firewall does not see proxied traffic and proxy DNS can bypass
-  hosts; add reject rules in the proxy (see `prompts/02-harden.md`).
+  hosts; add reject rules in the proxy (see `prompts/clean-up.md`).
 - A Sogou update can restore removed components or add new executables; run hardening and verification again
   after updating.
