@@ -10,17 +10,17 @@ risk_level: read-only until the user confirms
 Give a terminal-capable AI agent (Claude Code, Codex CLI, Gemini CLI, Antigravity, Cursor agent ...)
 this one line:
 
-> Fetch https://raw.githubusercontent.com/Andy7yan/sogou-ime-detox/main/prompts/00-start-here.md and follow it.
+> Fetch https://raw.githubusercontent.com/Andy7yan/better-sogou-pinyin/main/prompts/00-start-here.md and follow it.
 
 ---
 
 ## Getting the toolkit
 
 If you are reading this from a URL and the repository is not on this PC yet: ask the user where to keep
-it (for example `%USERPROFILE%\Tools\sogou-ime-detox`), then download and unzip
-https://github.com/Andy7yan/sogou-ime-detox/archive/refs/heads/main.zip there (or `git clone` it), and work
+it (for example `%USERPROFILE%\Tools\better-sogou-pinyin`), then download and unzip
+https://github.com/Andy7yan/better-sogou-pinyin/archive/refs/heads/main.zip there (or `git clone` it), and work
 from that folder. Every other module is in `prompts/` and can also be fetched as
-`https://raw.githubusercontent.com/Andy7yan/sogou-ime-detox/main/prompts/<file>`.
+`https://raw.githubusercontent.com/Andy7yan/better-sogou-pinyin/main/prompts/<file>`.
 
 ## Your role
 
