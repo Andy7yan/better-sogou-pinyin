@@ -2,11 +2,10 @@
 <#
 .SYNOPSIS
     Menu for better-sogou-pinyin. Start it by double-clicking Start-Here.cmd.
-    Admin steps open their own elevated window; English learning and phrase sync run as you.
+    Every step runs as you; none needs administrator rights.
 #>
 $ErrorActionPreference = 'Stop'
 $Root = $PSScriptRoot
-$Scripts = Join-Path $Root 'scripts'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
 
 # Files downloaded as a ZIP carry the "from the internet" mark, which makes PowerShell refuse them.
@@ -18,19 +17,6 @@ function Confirm-Typed {
     param([string]$Word, [string]$Prompt)
     $answer = Read-Host "$Prompt`n输入 $Word 继续，其他任意键取消 / Type $Word to continue, anything else cancels"
     return ($answer -ceq $Word)
-}
-
-function Invoke-Elevated {
-    param([string]$ScriptName, [string[]]$Arguments = @())
-    $path = Join-Path $Scripts $ScriptName
-    $argLine = "-NoProfile -ExecutionPolicy Bypass -NoExit -File `"$path`" $($Arguments -join ' ')"
-    Write-Host "正在打开管理员窗口，请在弹出的 UAC 对话框点'是'。看完结果后关闭那个窗口即可回到这里。" -ForegroundColor Yellow
-    Write-Host "Opening an elevated window; accept the UAC prompt, read the result there, then close it to come back." -ForegroundColor Yellow
-    try {
-        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argLine -Wait
-    } catch {
-        Write-Host "没有获得管理员权限，已取消。/ Elevation was declined; nothing was changed." -ForegroundColor Red
-    }
 }
 
 function Get-Python {
@@ -177,36 +163,18 @@ while ($true) {
     Clear-Host
     Write-Host @"
 ==============================================================
-  better-sogou-pinyin  -  搜狗输入法：断网、去广告、英文与错拼增强
+  better-sogou-pinyin  -  搜狗拼音：中文模式直接打英文、纠错拼、模糊音
 ==============================================================
-  1  预览：只看会改什么，不做任何修改 / Preview (dry run, changes nothing)
-  2  执行断网与去广告 / Apply network isolation and debloat      [admin]
-  3  检查效果 / Verify                                           [admin]
-  4  教搜狗英文词 / Teach English words
-  5  添加你自己的错拼纠正 / Add fixes for your own typos
-  6  全部撤销 / Undo everything (rollback)                       [admin]
-  7  拼音打反常见列表（模糊音）/ Common swapped-letter pinyin (fuzzy)
+  1  教搜狗英文词 / Teach English words
+  2  添加你自己的英文错拼纠正 / Add fixes for your own English typos
+  3  拼音打反常见列表（模糊音）/ Common swapped-letter pinyin (fuzzy)
   Q  退出 / Quit
-
-  建议顺序 / Suggested order: 1 -> 2 -> 重启电脑 reboot -> 3 -> 4 / 5 / 7
 "@
     $c = Read-Host '选择 / Choose'
     switch ($c.ToUpperInvariant()) {
-        '1' { Invoke-Elevated 'harden-and-debloat-sogou.ps1' @('-WhatIf'); Pause-Menu }
-        '2' {
-            Write-Host "`n会修改防火墙、hosts、搜狗文件与设置；每一处都会先备份，可用菜单 6 撤销。`nThis changes the firewall, hosts file and Sogou files/settings. Everything is backed up and menu 6 undoes it." -ForegroundColor Yellow
-            if (Confirm-Typed 'YES' '确定执行？/ Apply now?') { Invoke-Elevated 'harden-and-debloat-sogou.ps1' }
-            Write-Host "完成后请重启电脑，再回来选 3 检查。/ Reboot afterwards, then come back and choose 3." -ForegroundColor Green
-            Pause-Menu
-        }
-        '3' { Invoke-Elevated 'verify-sogou.ps1'; Pause-Menu }
-        '4' { Show-FeedMenu; Pause-Menu }
-        '5' { Invoke-PhraseSync; Pause-Menu }
-        '6' {
-            if (Confirm-Typed 'UNDO' '撤销本工具做过的所有改动？/ Undo every change this tool made?') { Invoke-Elevated 'rollback-sogou.ps1' }
-            Pause-Menu
-        }
-        '7' { Show-FuzzyList; Pause-Menu }
+        '1' { Show-FeedMenu; Pause-Menu }
+        '2' { Invoke-PhraseSync; Pause-Menu }
+        '3' { Show-FuzzyList; Pause-Menu }
         'Q' { return }
         default { }
     }
