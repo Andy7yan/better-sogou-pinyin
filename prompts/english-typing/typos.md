@@ -1,16 +1,16 @@
 ---
-module: 04-custom-phrases
+module: english-typing/typos
 os: windows
 requires_admin: no
 risk_level: low (appends to Sogou's custom phrase file after backing it up)
 ---
 
-# 04 Custom phrases: fixes for the user's own typos
+# English typos: custom phrases that fix the user's own typos
 
 Sogou has two ways to absorb typos. Pick per typo, with the user:
 
 - **Fuzzy pinyin** (Settings > 常用 / General > 模糊音设置 / Fuzzy pinyin): applies to every word that contains
-  the syllable, but works per Chinese syllable only, not for English. See `prompts/05-fuzzy-pinyin.md`.
+  the syllable, but works per Chinese syllable only, not for English. See `prompts/pinyin-fuzzy.md`.
 - **Custom phrases** (Settings > 高级 / Advanced > 自定义短语设置 / Custom phrases): fully custom, any
   abbreviation to any candidate (`waht` -> `what`, a mistyped pinyin -> a Chinese word), but each entry covers
   exactly one string, no wildcards. This module.
@@ -34,6 +34,13 @@ install what they choose.
 
 ## Steps
 
+0. Check that "Edit config file directly" can work before collecting anything. The button runs
+   `SGTool.exe --appid=phraseedit` from the Sogou version folder (`C:\Program Files (x86)\SogouInput\<x.y.z.w>`).
+   Other debloat tools often rename `SGTool.exe`, `SGWebRender.exe` or `SGSmartAssistant.exe` to `.bak`;
+   then the button fails silently and no `PhraseEdit.txt` appears. If you find such a `.bak`, tell the user,
+   and with their permission rename it back (renaming in `Program Files` needs an admin shell; give them the
+   exact `Rename-Item` line if yours is not elevated). The telemetry DLLs that such tools disable are not the
+   cause; restoring them changed nothing in testing.
 1. Collect typos with the user: ask which words they mistype, or look through text they point you to (with
    permission). Write them to `local/typos.txt` (start from `examples/typos.example.txt`; format at its top).
 2. `python sogou_native\fetch_data.py` once (word lists for the checks), then
@@ -52,6 +59,9 @@ install what they choose.
       asks to save, choose **Don't Save**. Sogou then compiles the file.
 4. Test one entry in Chinese mode.
 
-If "Edit config file directly" does nothing at all, check that `SGTool.exe` exists in the Sogou version folder:
-the button runs `SGTool.exe --appid=phraseedit`, and other debloat tools often rename it to `SGTool.exe.bak`.
-`scripts\harden-and-debloat-sogou.ps1` renames it back.
+If "Edit config file directly" still does nothing, go back to step 0.
+
+## Undo
+
+Restore `backups\phrase-edit\PhraseEdit-<time>.txt` through the same "Edit config file directly" procedure,
+or delete the block that starts with `; ---- sogou custom phrases` in the editor.
