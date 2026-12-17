@@ -12,7 +12,7 @@ word itself in the SymSpell frequency list, which keeps out forms such as "first
 fetch_data.py).
 
 It reads only the paths you give it and writes one file. Review the result: delete words Sogou
-already offers well, add words your documents do not contain yet (see prompts/03-english-words.md).
+already offers well, add words your documents do not contain yet (see prompts/english-typing/words.md).
 
 Examples (from the repository root):
     python sogou_native/build_wordlist.py "C:\\Users\\me\\Documents\\thesis" --top 300
