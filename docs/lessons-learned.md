@@ -5,6 +5,12 @@
 Findings from hands-on testing with Sogou Pinyin 15.x on Windows 11. The scripts and prompts in this
 repository use only the approaches under "What works".
 
+The network isolation and debloat findings (item 1 under "What works", and the pitfalls about the settings
+window, `sgbiz:` / `sgreg:`, loaded DLLs and `env.ini`) come from hardening scripts that were later removed
+from this repository: that part is now left to existing projects, and `prompts/clean-up.md` turns these
+findings into constraints for choosing one. Where the text below says "the script", it means those removed
+scripts.
+
 ## What works
 
 1. **Layered network isolation plus ad-component removal, keeping Sogou and its settings window**
