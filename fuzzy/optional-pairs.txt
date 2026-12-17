@@ -1,0 +1,57 @@
+# Optional ready-made fuzzy pinyin pairs, in the line format of Sogou's Fuzzy.dat.
+# A set one fast typist built and uses daily on Sogou 15.7.0.2141. Use it only if the user wants it, and
+# only the lines whose slips they recognise; see prompts/pinyin-fuzzy.md for how to write them into
+# Fuzzy.dat. Lines starting with # are notes for the agent, not for Fuzzy.dat.
+
+[Commit]
+# Whole-syllable pairs, one slip per line, initial slips first.
+hsi=>shi
+hzi=>zhi
+hze=>zhe
+hzei=>zhei
+zehi=>zhei
+hzong=>zhong
+zhogn=>zhong
+zhgon=>zhong
+zhgo=>zhong
+hsang=>shang
+sahng=>shang
+shagn=>shang
+shnag=>shang
+hsen=>shen
+sehn=>shen
+shne=>shen
+cehng=>cheng
+sehng=>sheng
+cahgn=>chang
+rne=>ren
+iy=>yi
+iz=>zi
+iq=>qi
+ij=>ji
+id=>di
+iqng=>qing
+qign=>qing
+ixang=>xiang
+xaing=>xiang
+xiagn=>xiang
+ixao=>xiao
+xaio=>xiao
+jain=>jian
+doa=>dao
+dna=>dan
+wie=>wei
+vl=>lv
+
+[Fuzzy]
+# Final-only pair: Sogou applies it after every initial (huia, kuia, zhuia ...).
+uia=uai
+
+# Trade-off pairs: the slip is itself valid pinyin, so the pair also rewrites correct input.
+# Offer them only if the user accepts that, for example, ne (呢) or xina (西纳) will be corrected too.
+# ne=>na
+# yo=>you
+# xina=>xian
+# lina=>lian
+# qina=>qian
+# ali=>lai
