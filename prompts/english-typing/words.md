@@ -1,11 +1,11 @@
 ---
-module: 03-english-words
+module: english-typing/words
 os: windows
 requires_admin: no (must run NON-elevated)
 risk_level: low (types into the feeder's own window; Sogou learns the words)
 ---
 
-# 03 English words: teach Sogou the words THIS user types
+# English words: teach Sogou the words THIS user types
 
 Sogou learns an English word when it is typed letter by letter in Chinese mode and committed with
 Enter (stored in `sgim_eng_usr.bin`). `sogou_native/feed_sogou_english.py` does exactly that with real
@@ -34,8 +34,8 @@ pushed `specialized` down). Your job is to build `local/words.txt` together with
    other forms: `agent` is offered, `agents` is not. Forms the user actually wrote are already counted by
    `build_wordlist.py`; `--plurals` also adds common plurals of the kept words (needs `fetch_data.py` first).
    Ask whether they also need `-ed` / `-ing` forms of verbs they use often, and add those by hand.
-6. **Words they keep mistyping.** These belong in module 04 (custom phrases) or 05 (fuzzy pinyin), not here;
-   note them for later.
+6. **Words they keep mistyping.** English typos belong in `prompts/english-typing/typos.md`, swapped
+   letters in Chinese pinyin in `prompts/pinyin-fuzzy.md`, not here; note them for later.
 
 Avoid: derived forms they do not actually use; words that spell as one or two pinyin syllables (`women`,
 `time`; the feeder skips these anyway so Chinese input is never shadowed); anything with digits, `-` or `.`
@@ -60,3 +60,7 @@ the right capitals as the first English candidate, leave it out.
 
 If keystrokes do not arrive, the shell is probably elevated while the feeder window is not: use a normal
 PowerShell. If tkinter is missing, add `--target notepad` (then close Notepad afterwards without saving).
+
+## Undo
+
+Learned English words are removed in Sogou's own settings (user lexicon). Nothing else is changed.
