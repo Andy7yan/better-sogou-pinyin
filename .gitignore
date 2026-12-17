@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+backups/
+out/
+data/*.txt
+data/*.yaml
+local/*
+!local/README.md

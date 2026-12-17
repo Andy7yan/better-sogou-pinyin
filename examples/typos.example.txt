@@ -1,0 +1,8 @@
+# Example typo list. Copy it to local/typos.txt and replace the entries with typos YOU make.
+# Format: typo=target, or typo,pos=target to choose the candidate position (default 1).
+# Entries of 3 letters or fewer need "# @allow-override"; 3-letter English typos default to position 2.
+# Only list typos you really make, that are not real words, and whose correction is unambiguous.
+# Check with: python sogou_native/build_curated_phrases.py --self-test
+waht=what
+becuase=because
+teh,2=the  # @allow-override

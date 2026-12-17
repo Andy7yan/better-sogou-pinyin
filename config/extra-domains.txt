@@ -1,0 +1,4 @@
+# Extra hostnames to sinkhole in the hosts file, one per line ('#' starts a comment).
+# Written by your AI agent during prompts/01-audit.md, or by hand.
+# Never add qq.com, www.qq.com, weixin.qq.com, wx.qq.com, gtimg.com, tencent.com, sogou.com or www.sogou.com;
+# the scripts refuse them because blocking them breaks WeChat, QQ or Sogou search.

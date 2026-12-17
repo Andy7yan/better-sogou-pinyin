@@ -1,0 +1,14 @@
+# AGENTS.md
+
+This repository is a toolkit an AI agent runs on a user's Windows PC to upgrade the Sogou Pinyin input
+method: network isolation and debloat, English words, typo fixes and fuzzy pinyin.
+
+Start with `prompts/00-start-here.md` and follow it; it lists the other modules and the hard rules.
+Raw URL: https://raw.githubusercontent.com/Andy7yan/sogou-ime-detox/main/prompts/00-start-here.md
+
+Repository conventions for contributors' agents:
+
+- Nothing fitted to one person or one machine is committed: personal word and typo lists live in `local/`
+  (ignored), machine adaptations in `config/` (templates only in the repository).
+- Scripts are ASCII-only (Windows PowerShell 5.1 reads BOM-less files as ANSI); `run.ps1` is UTF-8 with BOM.
+- Lessons from testing go in `docs/lessons-learned.md` and its Chinese twin.
