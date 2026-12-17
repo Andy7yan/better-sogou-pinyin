@@ -6,7 +6,7 @@ never KEYEVENTF_UNICODE, which would bypass the input method).
 
 Where the words come from is up to you: a plain text file, one word per line, in the capitalisation
 you want (PyTorch, LaTeX). build_wordlist.py can draft one from your own documents, and
-prompts/03-english-words.md lets your AI agent build it with you. No list is built in, because a
+prompts/english-typing/words.md lets your AI agent build it with you. No list is built in, because a
 list that is not yours makes Sogou prefer words you do not type (learning "specialization" can push
 "specialized" down in Sogou's English suggestions).
 
