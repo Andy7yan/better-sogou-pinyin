@@ -61,7 +61,9 @@ The settings dialog holds at most 99 custom pairs, so spend them where they matt
 3. Skip slips the built-in correction in `Correction.ini` covers.
 
 Read the user's existing `[Commit]` and `[Fuzzy]` lines first, count them, and never add a pair that is
-already there.
+already there. If several existing `[Commit]` lines are vowel slips of one family (`xina`, `lina`, `qina`),
+offer to replace them with one final-only line; remove the old lines only after the new line has been tested
+with each of their initials, so the freed slots can go to initial slips.
 
 ## Optional ready-made set
 
