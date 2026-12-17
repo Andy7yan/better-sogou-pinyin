@@ -1,15 +1,19 @@
 ---
-module: 05-fuzzy-pinyin
+module: pinyin-fuzzy
 os: windows
 requires_admin: no
 risk_level: low (settings the user adds by hand in Sogou; removable there)
 ---
 
-# 05 Fuzzy pinyin: absorb swapped-letter slips in Chinese typing
+# Fuzzy pinyin: absorb swapped-letter slips in Chinese typing
 
 Fast typists often swap two adjacent letters inside a syllable: `zhogn` for `zhong`, `hsi` for `shi`,
 `xaing` for `xiang`. Sogou's own fuzzy-pinyin setting can map such a slip to the right syllable everywhere
-it occurs. It works per syllable only and not for English (English slips go to module 04).
+it occurs. It works per syllable only and not for English (English slips go to `prompts/english-typing/typos.md`).
+
+Sogou also ships a built-in pinyin correction, a plain list in `Correction.ini` in its version folder. On
+15.7.0.2141 it holds `gn=ng`, `mg=ng`, `iou=iu`, `uei=ui` and `uen=un`. Read that file on the user's machine
+and skip slips it already covers (such as `ng` typed as `gn`). Do not edit it.
 
 `fuzzy/pinyin-transpositions.tsv` lists the most likely slips, ranked by:
 
@@ -24,7 +28,8 @@ regenerate the file (`python fuzzy\build_transpositions.py --top 150`).
 
 ## Steps
 
-1. Show the user the top 30 rows of the list, grouped by pattern (`ng` -> `gn`, `zh/sh` -> `hz/hs`, `ia` -> `ai` ...).
+1. Show the user the top 30 rows of the list, leaving out slips the built-in correction already covers, grouped
+   by pattern (`zh/sh` -> `hz/hs`, `ia` -> `ai` ...).
    Ask which slips they recognise in their own typing. Suggest starting with 5 to 15 pairs: every fuzzy pair
    adds candidates everywhere, so too many make the candidate list noisy.
 2. The user adds the chosen pairs by hand: right-click the Sogou tray icon > 属性设置 (Settings) > 常用 (General)
