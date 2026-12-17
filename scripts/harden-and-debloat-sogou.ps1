@@ -280,7 +280,7 @@ function Invoke-HostsLayer {
     $clean = [regex]::Replace($text, $pattern, '')
     $clean = $clean.TrimEnd("`r", "`n")
     $block = New-Object System.Text.StringBuilder
-    [void]$block.AppendLine($script:HostsBegin + ' (managed by sogou-ime-detox; remove with rollback-sogou.ps1)')
+    [void]$block.AppendLine($script:HostsBegin + ' (managed by better-sogou-pinyin; remove with rollback-sogou.ps1)')
     foreach ($d in ($script:HostsDomains | Sort-Object -Unique)) { [void]$block.AppendLine("0.0.0.0 $d") }
     [void]$block.AppendLine($script:HostsEnd)
     $newText = $clean + "`r`n`r`n" + ($block.ToString() -replace "`r?`n", "`r`n")
