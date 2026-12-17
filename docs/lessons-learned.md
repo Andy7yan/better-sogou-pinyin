@@ -83,6 +83,12 @@ scripts.
     keyboard sizing and swallowed the whole word, `c` closed the window ("Stopped ...: window closed"). The
     words Sogou never learned were exactly the ones typed right after such a commit. The feeder now swallows
     `SC_KEYMENU` in its window procedure; a test run of 120 words received 20 of them and typed every word intact.
+12. **Fuzzy pairs can be written to `Fuzzy.dat`, but Sogou reads it only when settings open** (15.7.0.2141).
+    The profile's `Fuzzy.dat` is UTF-16LE text. A `cahgn=>chang` line added under `[Commit]` did nothing while
+    typing (`cahgn` still gave 擦汗); once the settings window was opened, Sogou listed the pair, wrote the file
+    back and recompiled `sgim_usr_fuzzy.bin`, and `cahgn` then gave `chang` candidates. Deleting the built-in `[Gray]` pairs does not
+    stick: Sogou restores them from its version folder. A final-only pair (`uia=uai` under `[Fuzzy]`) is
+    compiled for every initial (`chuia`, `guia`, `huia` ...), so it saves slots.
 
 ## Known limits
 
