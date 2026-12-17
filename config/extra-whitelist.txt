@@ -1,3 +1,0 @@
-# Extra file names (e.g. SGNewSettings.exe) that must never be renamed, emptied or execute-denied,
-# because your Sogou version needs them for its settings window. One per line ('#' starts a comment).
-# Written by your AI agent during prompts/01-audit.md, or by hand.
