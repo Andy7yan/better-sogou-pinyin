@@ -63,6 +63,13 @@ The settings dialog holds at most 99 custom pairs, so spend them where they matt
 Read the user's existing `[Commit]` and `[Fuzzy]` lines first, count them, and never add a pair that is
 already there.
 
+## Optional ready-made set
+
+`fuzzy/optional-pairs.txt` holds 38 pairs one fast typist uses daily on 15.7.0.2141, already in `Fuzzy.dat`
+format, plus six commented-out pairs whose slip is itself valid pinyin (`ne`, `xina` ...) and so also rewrites
+correct input. Offer it as a starting point only if the user wants one; they still choose line by line, and
+the trade-off pairs only with their explicit agreement.
+
 ## Steps
 
 1. Show the user the top 30 rows of the list, leaving out slips the built-in correction already covers, grouped
