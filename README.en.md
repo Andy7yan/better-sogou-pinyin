@@ -1,4 +1,4 @@
-# sogou-ime-detox
+# better-sogou-pinyin
 
 [中文说明](README.md)
 
@@ -8,7 +8,7 @@ actually type, fixes for your own typos, and fuzzy pinyin for swapped-letter sli
 **Fastest start:** give any terminal AI agent (Claude Code, Codex CLI, Gemini CLI, Antigravity ...) this line:
 
 ```text
-Fetch https://raw.githubusercontent.com/Andy7yan/sogou-ime-detox/main/prompts/00-start-here.md and follow it.
+Fetch https://raw.githubusercontent.com/Andy7yan/better-sogou-pinyin/main/prompts/00-start-here.md and follow it.
 ```
 
 The agent downloads the toolkit, checks your PC read-only first, shows you a preview and asks before every change.
