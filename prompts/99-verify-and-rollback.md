@@ -36,4 +36,4 @@ a single run. Backups are kept afterwards. Then ask the user to reboot.
 
 Custom phrases are undone by restoring `backups\phrase-edit\PhraseEdit-<time>.txt` through the same
 "Edit config file directly" procedure, or by deleting the block that starts with
-`; ---- sogou-ime-detox`. Learned English words are removed in Sogou settings (user lexicon).
+`; ---- sogou custom phrases`. Learned English words are removed in Sogou settings (user lexicon).
