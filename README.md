@@ -1,4 +1,4 @@
-# sogou-ime-detox
+# better-sogou-pinyin
 
 [English](README.en.md)
 
@@ -7,7 +7,7 @@
 **最快的用法：** 把下面这一行发给任意一个能操作终端的 AI agent（Claude Code、Codex CLI、Gemini CLI、Antigravity 等）：
 
 ```text
-Fetch https://raw.githubusercontent.com/Andy7yan/sogou-ime-detox/main/prompts/00-start-here.md and follow it.
+Fetch https://raw.githubusercontent.com/Andy7yan/better-sogou-pinyin/main/prompts/00-start-here.md and follow it.
 ```
 
 agent 会自己下载工具包，先只读检查你的电脑，给你看预览，每一步改动前都会先问你。
